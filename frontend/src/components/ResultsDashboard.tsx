@@ -1,8 +1,14 @@
 import React from 'react';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import type { AnalyzeResponse } from '../types';
+import { PurchaseRecommendationCard } from './PurchaseRecommendationCard';
 import { ProductOverviewCard } from './ProductOverviewCard';
+import { TrustAssessmentCard } from './TrustAssessmentCard';
 import { RiskScoreGauge } from './RiskScoreGauge';
+import { CustomerSatisfactionCard } from './CustomerSatisfactionCard';
+import { ValueForMoneyCard } from './ValueForMoneyCard';
+import { ProductQualityCard } from './ProductQualityCard';
+import { SellerAssessmentCard } from './SellerAssessmentCard';
 import { RiskSignalsList } from './RiskSignalsList';
 import { FieldExtractionTable } from './FieldExtractionTable';
 import { PrecautionsCard } from './PrecautionsCard';
@@ -33,10 +39,15 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ data, onRese
         </div>
       </div>
 
-      {/* 1. Product Overview Card */}
+      {/* 1. Final Purchase Recommendation (Section 3H) */}
+      <PurchaseRecommendationCard recommendation={data.purchase_recommendation} />
+
+      {/* 2. Product Overview (Section 3A) */}
       <ProductOverviewCard data={data} />
 
-      {/* 2. Risk Score Gauge / Insufficient Evidence Banner */}
+      {/* 3. Trust & Purchase Risk (Sections 3B & 3C) */}
+      <TrustAssessmentCard trust={data.trust_assessment} />
+
       <RiskScoreGauge
         hasSufficientEvidence={data.has_sufficient_evidence}
         score={data.risk_score}
@@ -44,16 +55,28 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ data, onRese
         summary={data.risk_summary}
       />
 
-      {/* 3. Risk Signals List with Empirical Evidence */}
-      <RiskSignalsList signals={data.signals} />
+      {/* 4. Customer Satisfaction & Review Reliability (Section 3D) */}
+      <CustomerSatisfactionCard satisfaction={data.customer_satisfaction} />
 
-      {/* 4. Practical Purchasing Precautions */}
+      {/* 5. Value for Money & Price Competitiveness (Section 3E) */}
+      <ValueForMoneyCard valueAssessment={data.value_assessment} />
+
+      {/* 6. Product Quality & Technical Specifications (Section 3F) */}
+      <ProductQualityCard quality={data.quality_assessment} />
+
+      {/* 7. Seller & Marketplace Assessment (Section 3G) */}
+      <SellerAssessmentCard sellerAssessment={data.seller_assessment} />
+
+      {/* 8. Actionable Precautions (Section 5) */}
       <PrecautionsCard precautions={data.precautions} />
 
-      {/* 5. Field Provenance Extraction Table */}
+      {/* 9. Risk Signals Audit */}
+      <RiskSignalsList signals={data.signals} />
+
+      {/* 10. Field Extraction Provenance Table */}
       <FieldExtractionTable extractedData={data.extracted_data} />
 
-      {/* 6. Academic Methodology & Limitations */}
+      {/* 11. Academic Methodology & Limitations */}
       <LimitationsNotice
         methodologyNotes={data.methodology_notes}
         disclaimer={data.limitations_disclaimer}

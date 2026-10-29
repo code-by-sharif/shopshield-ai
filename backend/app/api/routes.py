@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter
 from backend.app.config import settings
 from backend.app.models.schemas import (
     AnalyzeRequest,
@@ -110,7 +110,7 @@ async def analyze_url(payload: AnalyzeRequest):
     # Step 4: Extract product data with provenance
     extracted_data = extract_product_data(fetch_result.html_content, fetch_result.final_url)
 
-    # Step 5: Evaluate risk signals and evidence sufficiency
+    # Step 5: Evaluate risk signals and decision engine assessments
     (
         has_sufficient,
         risk_score,
@@ -118,7 +118,13 @@ async def analyze_url(payload: AnalyzeRequest):
         risk_summary,
         signals,
         precautions,
-        methodology_notes
+        methodology_notes,
+        purchase_recommendation,
+        trust_assessment,
+        customer_satisfaction,
+        value_assessment,
+        quality_assessment,
+        seller_assessment,
     ) = assess_risk(extracted_data, fetch_result.final_url)
 
     analysis_status = "SUCCESS" if has_sufficient else "INSUFFICIENT_EVIDENCE"
@@ -138,6 +144,12 @@ async def analyze_url(payload: AnalyzeRequest):
         risk_summary=risk_summary,
         signals=signals,
         precautions=precautions,
+        purchase_recommendation=purchase_recommendation,
+        trust_assessment=trust_assessment,
+        customer_satisfaction=customer_satisfaction,
+        value_assessment=value_assessment,
+        quality_assessment=quality_assessment,
+        seller_assessment=seller_assessment,
         methodology_notes=methodology_notes,
         limitations_disclaimer=DISCLAIMER_TEXT
     )

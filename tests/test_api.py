@@ -50,6 +50,10 @@ def test_api_analyze_mocked_success():
             assert data["extracted_data"]["title"]["value"] == "Wireless Pro Headphones"
             assert data["extracted_data"]["price"]["value"] == "199.99"
             assert len(data["signals"]) > 0
+            assert data["purchase_recommendation"]["verdict"] == "BUY"
+            assert data["trust_assessment"]["trust_score"] is not None
+            assert data["value_assessment"]["status"] == "INSUFFICIENT_COMPARISON_DATA"
+            assert data["quality_assessment"]["status"] == "EXTRACTED_SPECIFICATIONS"
 
 def test_api_analyze_anti_bot_blocked():
     mock_blocked = FetchResult(

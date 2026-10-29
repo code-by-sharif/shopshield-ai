@@ -9,12 +9,16 @@ interface FieldExtractionTableProps {
 export const FieldExtractionTable: React.FC<FieldExtractionTableProps> = ({ extractedData }) => {
   const fields: { label: string; key: string; item: FieldProvenance }[] = [
     { label: 'Product Title', key: 'title', item: extractedData.title },
+    { label: 'Brand / Manufacturer', key: 'brand', item: extractedData.brand },
+    { label: 'Product Image', key: 'image_url', item: extractedData.image_url },
     { label: 'Listed Price', key: 'price', item: extractedData.price },
     { label: 'Price Currency', key: 'currency', item: extractedData.currency },
-    { label: 'Seller / Brand', key: 'seller', item: extractedData.seller },
-    { label: 'Rating Value', key: 'rating', item: extractedData.rating },
+    { label: 'Seller / Merchant', key: 'seller', item: extractedData.seller },
+    { label: 'Customer Rating', key: 'rating', item: extractedData.rating },
     { label: 'Review Count', key: 'review_count', item: extractedData.review_count },
-    { label: 'Stock Status', key: 'availability', item: extractedData.availability },
+    { label: 'Stock Availability', key: 'availability', item: extractedData.availability },
+    { label: 'Warranty Terms', key: 'warranty', item: extractedData.warranty },
+    { label: 'Return Policy', key: 'return_policy', item: extractedData.return_policy },
     { label: 'Domain Host', key: 'domain', item: extractedData.domain },
     { label: 'Canonical Link', key: 'canonical_url', item: extractedData.canonical_url },
     { label: 'Meta Description', key: 'page_description', item: extractedData.page_description },
@@ -47,7 +51,7 @@ export const FieldExtractionTable: React.FC<FieldExtractionTableProps> = ({ extr
   };
 
   return (
-    <div className="bg-navy-900 border border-navy-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-4">
+    <div className="bg-navy-900 border border-navy-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-4 text-left">
       <div className="flex items-center justify-between border-b border-navy-800 pb-4">
         <div>
           <h3 className="text-lg font-bold text-white flex items-center gap-2">
