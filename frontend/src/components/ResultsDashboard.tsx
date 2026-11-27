@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import type { AnalyzeResponse } from '../types';
@@ -19,9 +20,13 @@ interface ResultsDashboardProps {
   onReset: () => void;
 }
 
-export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ data, onReset }) => {
+export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
+  data,
+  onReset,
+}) => {
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-8">
+
       {/* Top Action Bar */}
       <div className="flex items-center justify-between gap-4">
         <button
@@ -39,15 +44,20 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ data, onRese
         </div>
       </div>
 
-      {/* 1. Final Purchase Recommendation (Section 3H) */}
-      <PurchaseRecommendationCard recommendation={data.purchase_recommendation} />
+      {/* 1. Final Purchase Recommendation */}
+      <PurchaseRecommendationCard
+        recommendation={data.purchase_recommendation ?? undefined}
+      />
 
-      {/* 2. Product Overview (Section 3A) */}
+      {/* 2. Product Overview */}
       <ProductOverviewCard data={data} />
 
-      {/* 3. Trust & Purchase Risk (Sections 3B & 3C) */}
-      <TrustAssessmentCard trust={data.trust_assessment} />
+      {/* 3. Trust Assessment */}
+      <TrustAssessmentCard
+        trust={data.trust_assessment ?? undefined}
+      />
 
+      {/* Risk Index */}
       <RiskScoreGauge
         hasSufficientEvidence={data.has_sufficient_evidence}
         score={data.risk_score}
@@ -55,34 +65,42 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ data, onRese
         summary={data.risk_summary}
       />
 
-      {/* 4. Customer Satisfaction & Review Reliability (Section 3D) */}
-      <CustomerSatisfactionCard satisfaction={data.customer_satisfaction} />
+      {/* 4. Customer Satisfaction & Review Reliability */}
+      <CustomerSatisfactionCard
+        satisfaction={data.customer_satisfaction ?? undefined}
+      />
 
-      {/* 5. Value for Money & Price Competitiveness (Section 3E) */}
-      <ValueForMoneyCard valueAssessment={data.value_assessment} />
+      {/* 5. Value for Money */}
+      <ValueForMoneyCard
+        valueAssessment={data.value_assessment ?? undefined}
+      />
 
-      {/* 6. Product Quality & Technical Specifications (Section 3F) */}
-      <ProductQualityCard quality={data.quality_assessment} />
+      {/* 6. Product Quality */}
+      <ProductQualityCard
+        quality={data.quality_assessment ?? undefined}
+      />
 
-      {/* 7. Seller & Marketplace Assessment (Section 3G) */}
-      <SellerAssessmentCard sellerAssessment={data.seller_assessment} />
+      {/* 7. Seller Assessment */}
+      <SellerAssessmentCard
+        sellerAssessment={data.seller_assessment ?? undefined}
+      />
 
-      {/* 8. Actionable Precautions (Section 5) */}
+      {/* 8. Actionable Precautions */}
       <PrecautionsCard precautions={data.precautions} />
 
       {/* 9. Risk Signals Audit */}
       <RiskSignalsList signals={data.signals} />
 
-      {/* 10. Field Extraction Provenance Table */}
+      {/* 10. Field Extraction Provenance */}
       <FieldExtractionTable extractedData={data.extracted_data} />
 
-      {/* 11. Academic Methodology & Limitations */}
+      {/* 11. Methodology & Limitations */}
       <LimitationsNotice
         methodologyNotes={data.methodology_notes}
         disclaimer={data.limitations_disclaimer}
       />
 
-      {/* Bottom Re-analyze CTA */}
+      {/* Bottom Re-analyze Button */}
       <div className="text-center pt-4">
         <button
           onClick={onReset}
@@ -92,6 +110,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ data, onRese
           <span>Analyze Another Product</span>
         </button>
       </div>
+
     </div>
   );
 };

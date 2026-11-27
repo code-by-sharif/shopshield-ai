@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Temporary backup and output files
+*.bak
+pytest-output.log

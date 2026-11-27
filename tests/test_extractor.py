@@ -162,3 +162,57 @@ def test_extract_from_bare_html():
     assert data.image_url.status == ExtractionStatus.UNAVAILABLE
     assert len(data.specifications) == 0
     assert data.has_structured_data is False
+def test_ignores_generic_heading_and_uses_document_title():
+    html = """
+    <html>
+        <head>
+            <title>Samsung Galaxy S25 256GB | Example Store</title>
+        </head>
+        <body>
+            <h1>Add to your order</h1>
+        </body>
+    </html>
+    """
+
+    result = extract_product_data(
+        html,
+        "https://example.com/product"
+    )
+
+    assert result.title.value == "Samsung Galaxy S25 256GB | Example Store"
+
+
+def test_extracts_indian_price_with_standard_comma_format():
+    html = """
+    <html>
+        <body>
+            <div class="product-price">₹12,999</div>
+        </body>
+    </html>
+    """
+
+    result = extract_product_data(
+        html,
+        "https://example.com/product"
+    )
+
+    assert result.price.value == "12999"
+    assert result.currency.value == "INR"
+
+
+def test_extracts_indian_price_with_lakh_format():
+    html = """
+    <html>
+        <body>
+            <div class="product-price">₹1,29,999</div>
+        </body>
+    </html>
+    """
+
+    result = extract_product_data(
+        html,
+        "https://example.com/product"
+    )
+
+    assert result.price.value == "129999"
+    assert result.currency.value == "INR"
