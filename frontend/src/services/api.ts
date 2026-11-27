@@ -1,10 +1,14 @@
 import type { AnalyzeResponse } from '../types';
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || ''
+).replace(/\/+$/, '');
+
 export async function analyzeProductUrl(
   url: string,
   signal?: AbortSignal
 ): Promise<AnalyzeResponse> {
-  const response = await fetch('/api/analyze', {
+  const response = await fetch(`${API_BASE_URL}/api/analyze`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -15,7 +19,9 @@ export async function analyzeProductUrl(
   });
 
   if (!response.ok) {
-    throw new Error(`Server returned HTTP ${response.status}: ${response.statusText}`);
+    throw new Error(
+      `Server returned HTTP ${response.status}: ${response.statusText}`
+    );
   }
 
   const data: AnalyzeResponse = await response.json();
@@ -24,7 +30,7 @@ export async function analyzeProductUrl(
 
 export async function checkBackendHealth(): Promise<boolean> {
   try {
-    const res = await fetch('/api/health');
+    const res = await fetch(`${API_BASE_URL}/api/health`);
     return res.ok;
   } catch {
     return false;
